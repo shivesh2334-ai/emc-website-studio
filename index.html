@@ -42,4 +42,9 @@ $('resetStudio').onclick=()=>{if(!confirm('Start over? This clears your profile,
 $('refreshPreview').onclick=()=>{if($('form').reportValidity())render()};
 
 $('openPreview').onclick=()=>{if(!$('form').reportValidity())return;render();const win=window.open('','_blank');if(!win){alert('Please allow pop-ups to open the website preview.');return}try{win.opener=null;const clone=$('site').cloneNode(true);clone.removeAttribute('id');clone.removeAttribute('style');const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(get().clinic)+' — Website preview</title><style>'+document.querySelector('style').textContent+'body{margin:0}main.healthcare-site{max-width:1024px;padding:0;margin:auto;min-height:100vh}</style></head><body><main class="healthcare-site">'+clone.innerHTML+'</main></body></html>';win.document.open();win.document.write(html);win.document.close();const doc=win.document;doc.getElementById('book').onclick=()=>{doc.getElementById('token').textContent='Demo preview only — no appointment transmitted.'};doc.getElementById('cb').onclick=()=>{doc.getElementById('cbresult').textContent='Demo only; no request transmitted.'}}catch(e){win.close();alert('Unable to open preview. Try again.')}};
-</script></html>
+</script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</html>
